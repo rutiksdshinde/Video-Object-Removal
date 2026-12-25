@@ -1,0 +1,6 @@
+venv/
+models/
+ProPainter/
+workspace/
+__pycache__/
+*.part

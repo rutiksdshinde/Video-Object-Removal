@@ -1,0 +1,17 @@
+numpy<2
+opencv-python<4.11
+imageio
+imageio-ffmpeg
+scipy
+einops
+addict
+future
+av
+timm
+matplotlib
+requests
+tqdm
+pillow
+fastapi
+uvicorn
+python-multipart

@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClearFrame: Video Object Removal</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="blob a"></div><div class="blob b"></div>
+<header><b class="logo">✦ ClearFrame<small>Shineson’s Solutions</small></b>
+<nav id="steps"><i>Upload</i><i>Select</i><i>Remove</i><i>Download</i></nav>
+<span id="gpu" class="chip">Checking GPU…</span><button id="theme" class="ghost" aria-label="Switch theme">☾</button></header>
+<main>
+<section id="s0" class="card show"><h1>Remove anything from your video</h1><p>Click an object and it disappears. Your original audio stays.</p>
+<label id="drop"><span class="arrow">⬆</span><b>Drop a video here or click to choose</b><small>Short clips work best</small><input id="file" type="file" accept="video/*" hidden></label>
+<label class="check"><input id="denoise" type="checkbox"> Denoise a grainy video</label></section>
+<section id="s1" class="card"><div class="grid"><div>
+<div id="stage"><img id="img" alt="Current video frame"><div id="dots"></div><div id="wait" class="spin"></div></div>
+<input id="slider" type="range" min="0" value="0" aria-label="Frame"><small id="fnum"></small></div>
+<aside><h3>Select the object</h3><p>Click on it. Add more clicks until it is fully covered, including its shadow. If tracking slips, move the slider to that frame and click again.</p>
+<div class="seg"><button data-l="1" class="on">＋ Remove</button><button data-l="0">－ Keep</button></div>
+<div class="seg"><button id="undo">Undo</button><button id="clear">Clear</button></div>
+<label>Mask expansion <output id="dv">8</output> px<input id="dilate" type="range" min="2" max="25" value="8"></label>
+<label class="check"><input id="fast" type="checkbox" checked> Fast tracking</label>
+<label class="check"><input id="deflicker" type="checkbox" checked> Reduce flicker</label>
+<label class="check"><input id="grain" type="checkbox" checked> Match grain</label>
+<label class="check"><input id="sharpen" type="checkbox"> Sharpen filled area</label>
+<button id="go" class="primary">Remove object</button><button class="ghost again">Choose another video</button></aside></div></section>
+<section id="s2" class="card mid"><div class="ring" id="ring"><b id="pct">0%</b></div><h3 id="stxt">Starting</h3><p>Keep the black window open.</p></section>
+<section id="s3" class="card"><h3>Done. Drag the handle to compare.</h3>
+<div id="cmp"><video id="after" muted playsinline loop></video><video id="before" muted playsinline loop></video><div id="line"></div><input id="wipe" type="range" value="50" aria-label="Compare before and after"></div>
+<p id="hinfo"></p><div id="issues" class="row"></div><div class="row"><button id="honest" class="ghost">Honesty Map</button><button id="play" class="ghost">⏯ Play / pause</button><button id="sound" class="ghost">🔊 Sound</button><button id="edit" class="ghost">Fix selection</button><button class="ghost again">New video</button><a id="dl" class="primary" download="removed.mp4">⬇ Download</a></div></section>
+</main><div id="toast" role="alert"></div><script src="app.js"></script></body></html>
